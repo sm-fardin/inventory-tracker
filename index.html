@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Tracker — stock in/out &amp; low-stock alerts</title>
+<meta name="description" content="A simple inventory tracker for a small shop: stock in and out, low-stock alerts, and a full history. Local storage only. A learning project by SM Fardin.">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8a6d3b">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Small business tool · Learning project</p>
+  <h1>Inventory tracker</h1>
+  <p class="lede">Know what you have, what is running low, and what moved. Everything is saved in your browser only.</p>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-label="Stock summary">
+    <div><span>Items</span><strong id="total-items">0</strong></div>
+    <div><span>Stock value</span><strong id="total-value">৳0.00</strong></div>
+    <div><span>Low stock</span><strong id="low-count">0</strong></div>
+  </section>
+
+  <section class="card alerts">
+    <h2>Low-stock alerts</h2>
+    <p id="low-empty">Nothing is low — every item is above its alert level.</p>
+    <ul id="low-alert"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Add an item</h2>
+    <form id="item-form">
+      <label>Name <input id="name" required placeholder="e.g. Notebook"></label>
+      <label>SKU <input id="sku" placeholder="e.g. NB-01"></label>
+      <label>Category <input id="category" placeholder="e.g. Stationery"></label>
+      <label>Stock <input id="stock" type="number" min="0" step="1" value="0" required></label>
+      <label>Alert when stock is at or below <input id="threshold" type="number" min="0" step="1" value="10" required></label>
+      <label>Unit price (BDT) <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required></label>
+      <button type="submit">Add item</button>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Stock</h2>
+    <p id="empty">No items yet — add your first one above.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>SKU</th><th>Category</th><th>Stock</th><th>Alert at</th><th>Price</th><th>Value</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p><button id="clear" type="button" class="danger">Delete all</button></p>
+  </section>
+
+  <section class="card">
+    <h2>History (latest 50)</h2>
+    <p id="log-empty">No stock movements yet.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Item</th><th>Change</th><th>Reason</th></tr></thead>
+        <tbody id="log-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by SM Fardin as a JavaScript learning project — <a href="https://fardin6490.github.io/sm_fardin/">portfolio</a>. Data stays in your browser (localStorage).</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

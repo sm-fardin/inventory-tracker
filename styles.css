@@ -1,0 +1,32 @@
+:root {
+  --ink: #2b2620; --muted: #6f655a; --bg: #faf6ef; --card: #fffdf8;
+  --terra: #c05b2e; --line: #e5dccb; --red: #a33327;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--terra); }
+header { padding: 56px 0 16px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--terra); margin: 0 0 8px; font-family: system-ui, sans-serif; }
+h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 8px; }
+.lede { color: var(--muted); font-size: 17px; max-width: 640px; }
+.muted { color: var(--muted); font-size: 14px; font-family: system-ui, sans-serif; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+.summary div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-family: system-ui, sans-serif; }
+.summary span { display: block; font-size: 13px; color: var(--muted); }
+.summary strong { font-size: 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin: 20px 0; }
+.card h2 { margin: 0 0 12px; font-size: 22px; }
+.alerts ul { color: var(--red); font-family: system-ui, sans-serif; font-size: 14px; }
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+form label { font-family: system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+input, select { font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+button { font-family: system-ui, sans-serif; font-size: 14px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--terra); background: var(--terra); color: #fff; cursor: pointer; margin-right: 6px; }
+button.danger { background: #fff; border-color: var(--red); color: var(--red); }
+.error { color: var(--red); font-family: system-ui, sans-serif; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr.low td { color: var(--red); }
+footer { padding: 24px 20px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-family: system-ui, sans-serif; }
+@media (max-width: 640px) { form { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr; } }
